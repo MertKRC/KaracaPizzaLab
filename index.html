@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe4" />
+    <title>Karaca Pizza Lab — Yüksek Proteinli Hamur Hesaplayıcı</title>
+    <meta
+      name="description"
+      content="Yüksek proteinli pizza hamuru tarifini kişisel ölçülerine göre hesapla."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Karaca Pizza Lab ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span>
+        </span>
+        <span>KARACA <b>PIZZA LAB</b></span>
+      </a>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Karanlık modu aç">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.5"></circle>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Yüksek proteinli pizza hamuru</p>
+          <h1>Hamurunu<br /><em>kusursuz</em> ölç.</h1>
+          <p class="hero-lede">
+            Adet, boyut ve bekleme süresine göre dengeli; daha proteinli ve kıtır bir hamur tarifini otomatik hesapla.
+          </p>
+        </div>
+
+        <div class="hero-art" aria-label="Pizza hamuru illüstrasyonu">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="pizza">
+            <div class="crust"></div>
+            <div class="cheese">
+              <span class="basil basil-a"></span>
+              <span class="basil basil-b"></span>
+              <span class="basil basil-c"></span>
+              <span class="basil basil-d"></span>
+              <span class="tomato tomato-a"></span>
+              <span class="tomato tomato-b"></span>
+            </div>
+          </div>
+          <div class="flour-label">PROTEİNLİ<br /><strong id="proteinPercent">%28</strong></div>
+        </div>
+      </section>
+
+      <section class="calculator" aria-label="Hamur hesaplayıcı">
+        <div class="control-panel">
+          <div class="control-block pizza-count">
+            <div>
+              <p class="control-kicker">Adet</p>
+              <h2>Kaç pizza?</h2>
+            </div>
+            <div class="stepper">
+              <button id="decreasePizzas" type="button" aria-label="Pizza sayısını azalt">−</button>
+              <input id="pizzaCount" type="number" min="1" max="20" value="2" aria-label="Pizza sayısı" />
+              <button id="increasePizzas" type="button" aria-label="Pizza sayısını artır">+</button>
+            </div>
+          </div>
+
+          <div class="control-block size-block">
+            <div>
+              <p class="control-kicker">Çap</p>
+              <h2><span id="selectedSizeLabel">25</span> <span id="selectedUnitLabel">cm</span> pizza</h2>
+            </div>
+            <div class="size-control">
+              <div class="unit-toggle" id="unitToggle" aria-label="Ölçü birimi">
+                <button class="active" type="button" data-unit="cm" aria-pressed="true">cm</button>
+                <button type="button" data-unit="inch" aria-pressed="false">inch</button>
+              </div>
+              <div class="size-options" id="sizeOptions" role="radiogroup" aria-label="Pizza boyutu">
+                <button class="active" type="button" role="radio" aria-checked="true" data-size="25" data-inch="10" data-label="Küçük boy"><span>25</span><small><b>Küçük boy</b> · cm</small></button>
+                <button type="button" role="radio" aria-checked="false" data-size="30" data-inch="12" data-label="Orta boy"><span>30</span><small><b>Orta boy</b> · cm</small></button>
+                <button type="button" role="radio" aria-checked="false" data-size="40" data-inch="16" data-label="Büyük boy"><span>40</span><small><b>Büyük boy</b> · cm</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-block method-block">
+            <div>
+              <p class="control-kicker">Zamanlaman</p>
+              <h2>Bekleme planı</h2>
+            </div>
+            <div class="method-options" id="methodOptions" role="radiogroup" aria-label="Mayalama yöntemi">
+              <button type="button" role="radio" aria-checked="false" data-method="quick">
+                <span class="method-index">01</span>
+                <span><strong>1–2 Saatlik</strong><small>Hızlı</small></span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-method="same">
+                <span class="method-index">02</span>
+                <span><strong>Aynı Gün</strong><small>Gün içinde</small></span>
+              </button>
+              <button class="active" type="button" role="radio" aria-checked="true" data-method="cold">
+                <span class="method-index">03</span>
+                <span><strong>Soğuk Ferment</strong><small>1–5 gün</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-card">
+          <div class="summary-head">
+            <p>Seçilen plan</p>
+            <span class="status-dot">Aktif</span>
+          </div>
+          <div class="summary-method">
+            <span>Yöntem</span>
+            <strong id="summaryMethod">Soğuk Fermentasyon</strong>
+          </div>
+          <div class="summary-method">
+            <span>Su sıcaklığı</span>
+            <strong id="summaryWater">Musluktaki en soğuk su</strong>
+          </div>
+          <div class="dough-weight">
+            <div>
+              <span>Hamur topu</span>
+              <strong><span id="doughWeight">170</span><small> g</small></strong>
+            </div>
+            <div class="weight-ring" id="weightRing">
+              <span id="ringValue">170g</span>
+            </div>
+          </div>
+          <div class="macro-section">
+            <p>Hamur topu başına makrolar</p>
+            <div class="macros">
+              <div><strong id="calories">371</strong><span>Kalori</span></div>
+              <div><strong id="protein">24g</strong><span>Protein</span></div>
+              <div><strong id="carbs">65g</strong><span>Karb.</span></div>
+              <div><strong id="fat">2g</strong><span>Yağ</span></div>
+            </div>
+          </div>
+          <p class="macro-note">Makrolar Söke Geleneksel Un’a göre hesaplanmıştır; açma aşamasında kullanılan un da dahildir.</p>
+        </aside>
+      </section>
+
+      <section class="recipe-section">
+        <div class="ingredients-column">
+          <div class="section-heading">
+            <p>Ölçülü tarif</p>
+            <h2>Malzemeler</h2>
+          </div>
+          <div class="ingredient-list" id="ingredientList"></div>
+        </div>
+
+        <div class="instructions-column">
+          <div class="section-heading">
+            <p>Adım adım</p>
+            <h2>Nasıl yapılır?</h2>
+          </div>
+          <ol class="instructions" id="instructionList"></ol>
+
+          <details class="notes">
+            <summary>Şefin notları <span>+</span></summary>
+            <ul>
+              <li><strong>Mozzarella önerisi:</strong> Küçük boy (25 cm) 60 g; orta boy (30 cm) 90 g; büyük boy (40 cm) 160 g.</li>
+              <li><strong>Pizza sosu önerisi:</strong> Hazır domates sosu, kekik, tuz ve hafif sulandırmak için çok az su. İsteğe bağlı olarak toz kırmızı biber, soğan tozu ve sarımsak tozu veya ezilmiş sarımsak ekleyebilirsin.</li>
+              <li>Hamur yaklaşık 30 saat sonra en iyi performansı verir.</li>
+              <li>Kişisel favori fermente süresi: yaklaşık 72 saat.</li>
+              <li>Hamur 5 günü aşacak şekilde bekleyebilir.</li>
+              <li>Hamur çok havalı olursa ince hamur gibi çalışabilir.</li>
+              <li>Prob ettikten sonra hamur hâlâ sıkıysa biraz daha beklet.</li>
+              <li>Kapaktaki yoğuşmayı korumak için iç yüzeye hafifce su püskürtebilirsin.</li>
+              <li>Hamurun kurumasını önlemek için havalı kapalı tut.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="macro-calculator" id="macroCalculator">
+        <div class="macro-calculator-head">
+          <div>
+            <p>Kalori &amp; makro hesapla</p>
+            <h2><span id="macroPizzaSize">25 cm</span> · 1 adet pizza</h2>
+          </div>
+          <div class="pizza-type">
+            <span id="macroPizzaLabel">Küçük boy</span>
+            <strong id="macroDoughWeight">190 g hamur</strong>
+          </div>
+        </div>
+
+        <div class="topping-controls">
+          <div class="topping-control">
+            <div class="topping-title">
+              <div>
+                <span class="topping-dot mozzarella-dot"></span>
+                <strong>Aro Yarım Yağlı Mozarella</strong>
+              </div>
+              <div class="topping-value"><input id="mozzarellaInput" type="number" min="0" max="250" value="60" /><span>g</span></div>
+            </div>
+            <input class="range-control" id="mozzarellaRange" type="range" min="0" max="250" step="1" value="60" aria-label="Mozarella gramı" />
+            <div class="range-scale"><span>0 g</span><span>Önerilen miktar</span><span>250 g</span></div>
+          </div>
+
+          <div class="topping-control">
+            <div class="topping-title">
+              <div>
+                <span class="topping-dot oil-dot"></span>
+                <strong>Zeytinyağı <small>Opsiyonel</small></strong>
+              </div>
+              <div class="topping-value"><input id="oilInput" type="number" min="0" max="50" value="0" /><span>g</span></div>
+            </div>
+            <input class="range-control" id="oilRange" type="range" min="0" max="50" step="1" value="0" aria-label="Zeytinyağı gramı" />
+            <div class="range-scale"><span>0 g</span><span>Opsiyonel</span><span>50 g</span></div>
+          </div>
+        </div>
+
+        <div class="pizza-macro-result" aria-live="polite">
+          <div class="total-calories">
+            <span>Toplam kalori</span>
+            <strong id="totalCalories">523</strong>
+            <small>kcal</small>
+          </div>
+          <div class="pizza-macros">
+            <div><strong id="totalProtein">42.1g</strong><span>Protein</span></div>
+            <div><strong id="totalCarbs">69.0g</strong><span>Karb.</span></div>
+            <div><strong id="totalFat">9.66g</strong><span>Yağ</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slice-section" aria-label="Pizzayı dilimlere bölünmüş makrolar">
+        <div class="slice-copy">
+          <p>Dilim rehberi</p>
+          <h2><span id="sliceCountLabel">4 dilim</span> · Dilim başına</h2>
+          <div class="slice-macro-list">
+            <div><span class="slice-dot kcal"></span><strong id="sliceCalories">131</strong><small>kcal</small></div>
+            <div><span class="slice-dot protein"></span><strong id="sliceProtein">10.5g</strong><small>protein</small></div>
+            <div><span class="slice-dot carbs"></span><strong id="sliceCarbs">17.8g</strong><small>karb.</small></div>
+            <div><span class="slice-dot fat"></span><strong id="sliceFat">2.42g</strong><small>yağ</small></div>
+          </div>
+        </div>
+        <div class="slice-pizza-wrap">
+          <div class="slice-callout">
+            <span class="callout-arrow">↙</span>
+            <div>
+              <small>1 dilim</small>
+              <strong id="calloutMacros">131 kcal · 10.5g P</strong>
+            </div>
+          </div>
+          <div class="slice-pizza" id="slicePizza">
+            <svg class="pizza-svg" viewBox="0 0 300 300" role="img" aria-label="Dilimlenmiş pizza">
+              <circle cx="150" cy="150" r="136" fill="#d99a48" />
+              <circle cx="150" cy="150" r="121" fill="#efcd79" stroke="#bf7034" stroke-width="3" />
+              <g id="pizzaSlices" stroke="#9a6339" stroke-width="3" stroke-linecap="round"></g>
+              <ellipse cx="112" cy="112" rx="38" ry="24" fill="#f5dfa1" opacity=".62" />
+              <ellipse cx="194" cy="178" rx="34" ry="28" fill="#f1d58f" opacity=".58" />
+              <circle cx="112" cy="112" r="17" fill="#d94a34" />
+              <circle cx="196" cy="112" r="13" fill="#d94a34" />
+              <circle cx="174" cy="198" r="14" fill="#d94a34" />
+              <path d="M72 170q18-16 34 0q-16 18-34 0" fill="#52734a" />
+              <path d="M183 72q18-14 34 1q-15 16-34-1" fill="#52734a" />
+              <path d="M206 148q13-12 27 2q-13 12-27-2" fill="#52734a" />
+              <path id="missingWedge" fill="var(--paper)" stroke="var(--paper)" stroke-width="2"></path>
+              <g id="floatingGroup" class="floating-wedge-group">
+                <path id="floatingWedge" fill="#efcd79" stroke="#d99a48" stroke-width="9" stroke-linejoin="round"></path>
+                <circle id="floatingTomato" r="12" fill="#d94a34"></circle>
+                <path id="floatingBasil" d="M0 0q18-14 34 1q-15 16-34-1" fill="#52734a"></path>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="tutorial">
+        <div class="tutorial-copy">
+          <p>Video rehber</p>
+          <h2>Hamur tekniğini <em>izle.</em></h2>
+        </div>
+        <a href="https://www.youtube.com/watch?v=CfM-hZhMJf8" target="_blank" rel="noreferrer" class="video-card" aria-label="Hamur yapım eğitimini YouTube'da izle">
+          <img src="https://img.youtube.com/vi/CfM-hZhMJf8/hqdefault.jpg" alt="Pizza hamuru eğitim videosu" />
+          <span class="play"><span></span></span>
+          <span class="duration">YouTube · Eğitici</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="brand-mark footer-brand-mark" aria-hidden="true"><span></span></span>
+        <div>
+          <strong>Karaca Pizza Lab</strong>
+          <small>Ölç, yoğur, mayala, pişir.</small>
+        </div>
+      </div>
+      <div class="footer-dev">
+        <p class="footer-label">Bir Pizza Meraklısı:</p>
+        <a class="github-link" href="https://github.com/MertKRC" target="_blank" rel="noreferrer">
+          <span class="github-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.51 2.87 8.34 6.84 9.69.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.64-1.37-2.22-.26-4.55-1.14-4.55-5.05 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.2 9.2 0 0 1 12 6.7c.85 0 1.69.12 2.49.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.92-2.34 4.79-4.57 5.04.36.32.68.95.68 1.92 0 1.38-.01 2.49-.01 2.83 0 .27.18.59.69.49A10.2 10.2 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path></svg>
+          </span>
+          <span>
+            <small>GitHub'da takip et</small>
+            <strong>@MertKRC</strong>
+          </span>
+          <b>↗</b>
+        </a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
